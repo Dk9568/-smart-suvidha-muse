@@ -160,6 +160,22 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
+    // Muse verification challenge
+    if (
+      url.pathname ===
+      "/.well-known/muse-challenge/c2975ec5257f66eeba1ef937d9eb21efe86ca45d354c86f083056c73452f2126"
+    ) {
+      return new Response(
+        "muse-challenge=c2975ec5257f66eeba1ef937d9eb21efe86ca45d354c86f083056c73452f2126",
+        {
+          status: 200,
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8"
+          }
+        }
+      );
+    }
+
     if (url.pathname === "/health") {
       return Response.json({
         status: "healthy",
